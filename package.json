@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@tsparticles/react": "^3.0.0",
+    "aos": "^2.3.4",
+    "react-router-dom": "^7.13.0",
+    "tsparticles": "^3.9.1",
+    "tsparticles-slim": "^2.12.0"
+  }
+}

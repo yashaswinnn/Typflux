@@ -1,0 +1,423 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #0a0f2c, #0f172a);
+  color: white;
+}
+
+/* App Container */
+.app-container {
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* 3 Column Layout */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* Panels */
+.panel {
+  background: rgba(15, 25, 60, 0.7);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+}
+
+/* Title */
+.title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  color: #00f5ff;
+  text-shadow: 0 0 15px #00f5ff;
+}
+
+/* Buttons */
+.btn {
+  background: linear-gradient(90deg, #00f5ff, #00bcd4);
+  color: black;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 5px 5px 5px 0;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  border: none;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #00f5ff;
+}
+
+/* Paragraph Box */
+.paragraph-box {
+  background: #0d1b3d;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  line-height: 1.6;
+  font-size: 18px;
+}
+
+/* Textarea */
+textarea {
+  width: 100%;
+  height: 120px;
+  background: #0d1b3d;
+  border: 1px solid #00f5ff33;
+  border-radius: 10px;
+  padding: 10px;
+  color: white;
+  outline: none;
+}
+
+/* Keyboard Layout */
+.keyboard {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 8px;
+}
+
+.key {
+  background: #11204a;
+  padding: 10px;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 0 5px #00f5ff33;
+}
+
+/* Stats */
+.stat {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+/* ========================= */
+/* GLOBAL THEME VARIABLES */
+/* ========================= */
+
+:root {
+  --bg-main: #0a0f2c;
+  --bg-panel: #111c44;
+  --bg-soft: #1e2c6b;
+  --text-main: #00f5ff;
+  --text-secondary: #9ca3af;
+  --accent: #00f5ff;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --keyboard-bg: #0f1c48;
+  --keyboard-active: #00f5ff;
+}
+
+/* ===== DARK NEON ===== */
+[data-theme="dark"] {
+  --bg-main: #0a0f2c;
+  --bg-panel: #111c44;
+  --bg-soft: #1e2c6b;
+  --text-main: #00f5ff;
+  --accent: #00f5ff;
+  --keyboard-bg: #0f1c48;
+  --keyboard-active: #00f5ff;
+}
+
+/* ===== LIGHT MODE ===== */
+[data-theme="light"] {
+  --bg-main: #f3f4f6;
+  --bg-panel: #ffffff;
+  --bg-soft: #e5e7eb;
+  --text-main: #2563eb;
+  --text-secondary: #374151;
+  --accent: #2563eb;
+  --keyboard-bg: #e5e7eb;
+  --keyboard-active: #2563eb;
+}
+
+/* ===== MATRIX MODE ===== */
+[data-theme="matrix"] {
+  --bg-main: #000000;
+  --bg-panel: #001100;
+  --bg-soft: #002200;
+  --text-main: #00ff00;
+  --accent: #00ff00;
+  --keyboard-bg: #001a00;
+  --keyboard-active: #00ff00;
+}
+
+/* ===== PURPLE CYBER ===== */
+[data-theme="cyber"] {
+  --bg-main: #140021;
+  --bg-panel: #2a004f;
+  --bg-soft: #3f0071;
+  --text-main: #c026ff;
+  --accent: #c026ff;
+  --keyboard-bg: #22003d;
+  --keyboard-active: #c026ff;
+}
+
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================================
+   GLOBAL RESET
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* ================================
+   DEFAULT THEME VARIABLES
+================================ */
+:root {
+  --bg-main: #0a0f2c;
+  --bg-panel: #111c44;
+  --bg-soft: #1e2c6b;
+  --text-main: #00f5ff;
+  --text-secondary: #9ca3af;
+  --accent: #00f5ff;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --keyboard-bg: #0f1c48;
+  --keyboard-active: #00f5ff;
+}
+
+/* ================================
+   DARK NEON (Default)
+================================ */
+[data-theme="dark"] {
+  --bg-main: #0a0f2c;
+  --bg-panel: #111c44;
+  --bg-soft: #1e2c6b;
+  --text-main: #00f5ff;
+  --text-secondary: #9ca3af;
+  --accent: #00f5ff;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --keyboard-bg: #0f1c48;
+  --keyboard-active: #00f5ff;
+}
+
+/* ================================
+   LIGHT MODE
+================================ */
+[data-theme="light"] {
+  --bg-main: #f3f4f6;
+  --bg-panel: #ffffff;
+  --bg-soft: #e5e7eb;
+  --text-main: #2563eb;
+  --text-secondary: #374151;
+  --accent: #2563eb;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --keyboard-bg: #e5e7eb;
+  --keyboard-active: #2563eb;
+}
+
+/* ================================
+   MATRIX MODE
+================================ */
+[data-theme="matrix"] {
+  --bg-main: #000000;
+  --bg-panel: #001100;
+  --bg-soft: #002200;
+  --text-main: #00ff00;
+  --text-secondary: #00aa00;
+  --accent: #00ff00;
+  --success: #00ff00;
+  --danger: #00ff00;
+  --keyboard-bg: #001a00;
+  --keyboard-active: #00ff00;
+}
+
+/* ================================
+   PURPLE CYBER MODE
+================================ */
+[data-theme="cyber"] {
+  --bg-main: #140021;
+  --bg-panel: #2a004f;
+  --bg-soft: #3f0071;
+  --text-main: #c026ff;
+  --text-secondary: #d8b4fe;
+  --accent: #c026ff;
+  --success: #a855f7;
+  --danger: #f472b6;
+  --keyboard-bg: #22003d;
+  --keyboard-active: #c026ff;
+}
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================================
+   GLOBAL RESET
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* ================================
+   DEFAULT THEME VARIABLES
+================================ */
+:root {
+  --bg-main: #0a0f2c;
+  --bg-panel: #111c44;
+  --bg-soft: #1e2c6b;
+  --text-main: #00f5ff;
+  --text-secondary: #9ca3af;
+  --accent: #00f5ff;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --keyboard-bg: #0f1c48;
+  --keyboard-active: #00f5ff;
+}
+
+/* ================================
+   DARK NEON (Default)
+================================ */
+[data-theme="dark"] {
+  --bg-main: #0a0f2c;
+  --bg-panel: #111c44;
+  --bg-soft: #1e2c6b;
+  --text-main: #00f5ff;
+  --text-secondary: #9ca3af;
+  --accent: #00f5ff;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --keyboard-bg: #0f1c48;
+  --keyboard-active: #00f5ff;
+}
+
+/* ================================
+   LIGHT MODE
+================================ */
+[data-theme="light"] {
+  --bg-main: #f3f4f6;
+  --bg-panel: #ffffff;
+  --bg-soft: #e5e7eb;
+  --text-main: #2563eb;
+  --text-secondary: #374151;
+  --accent: #2563eb;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --keyboard-bg: #e5e7eb;
+  --keyboard-active: #2563eb;
+}
+
+/* ================================
+   MATRIX MODE
+================================ */
+[data-theme="matrix"] {
+  --bg-main: #000000;
+  --bg-panel: #001100;
+  --bg-soft: #002200;
+  --text-main: #00ff00;
+  --text-secondary: #00aa00;
+  --accent: #00ff00;
+  --success: #00ff00;
+  --danger: #00ff00;
+  --keyboard-bg: #001a00;
+  --keyboard-active: #00ff00;
+}
+
+/* ================================
+   PURPLE CYBER MODE
+================================ */
+[data-theme="cyber"] {
+  --bg-main: #140021;
+  --bg-panel: #2a004f;
+  --bg-soft: #3f0071;
+  --text-main: #c026ff;
+  --text-secondary: #d8b4fe;
+  --accent: #c026ff;
+  --success: #a855f7;
+  --danger: #f472b6;
+  --keyboard-bg: #22003d;
+  --keyboard-active: #c026ff;
+}
+
+/* ========================= */
+/* GRADIENT SHIMMER TEXT LOGO */
+/* ========================= */
+
+.logo-shimmer {
+  background: linear-gradient(
+    90deg,
+    #00f5ff,
+    #7c3aed,
+    #00f5ff
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerText 3s linear infinite;
+}
+
+@keyframes shimmerText {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* ========================= */
+/* FLOATING LOGO ANIMATION */
+/* ========================= */
+
+.logo-float {
+  animation: floatLogo 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px var(--accent));
+}
+
+@keyframes floatLogo {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
